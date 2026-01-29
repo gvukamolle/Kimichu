@@ -1,0 +1,10 @@
+{
+	"id": "kimichu",
+	"name": "Kimichu",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Kimi AI agent with full vault access — read, edit, search web.",
+	"author": "Timofey Grushko",
+	"authorUrl": "https://github.com/gvukamolle",
+	"isDesktopOnly": true
+}

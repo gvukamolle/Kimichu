@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Build outputs (release as GitHub Release assets)
+main.js
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Obsidian plugin data (local settings)
+data.json
+
+# Temp files
+.crystal-temp/
+*.map
+*.tmp
+*.temp
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Claude Code cache (local)
+.claude/
+
+# Development documentation (not needed for plugin users)
+PROJECT.md
+ai-cli-permissions-guide-ru.md
+claude-code-permissions-guide.md
+compass_artifact_wf*.md
+skills-structure-guide.md
+plugin.gitignore.bak
+compass_artifact_wf-4f15d470-c991-40f9-9e52-a152d4504f6f_text_markdown.md
+compass_artifact_wf-216b668d-68df-47f7-b608-e12c25d18039_text_markdown.md
+
+# Development files (not needed for plugin users)
+CLAUDE.md
+.obsidian/

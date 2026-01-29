@@ -1,0 +1,3978 @@
+/* ============================================================================
+   Crystal - Chat UI Styles
+   ============================================================================ */
+
+/* Container */
+.kimichu-container {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 0;
+	background: var(--background-primary);
+}
+
+/* Header */
+.kimichu-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 16px;
+	min-height: 48px;
+	background: var(--background-primary);
+	position: relative;
+	z-index: 10;
+}
+
+/* Fade gradient below header */
+.kimichu-header::after {
+	content: "";
+	position: absolute;
+	bottom: -24px;
+	left: 0;
+	right: 0;
+	height: 24px;
+	background: linear-gradient(to bottom, var(--background-primary), transparent);
+	pointer-events: none;
+	z-index: 5;
+}
+
+.kimichu-title {
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--text-normal);
+}
+
+.kimichu-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.kimichu-action-btn {
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	cursor: pointer;
+	border-radius: 6px;
+	color: var(--text-muted);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.15s ease;
+}
+
+.kimichu-action-btn svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+
+.kimichu-action-btn:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+}
+
+/* Custom Session Dropdown */
+.kimichu-session-dropdown-custom {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	max-width: 400px;
+}
+
+.kimichu-session-trigger {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 10px;
+	height: 32px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	color: var(--text-normal);
+	font-size: 13px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	box-sizing: border-box;
+}
+
+.kimichu-session-trigger:hover {
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-session-trigger-open {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+.kimichu-session-trigger-text {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kimichu-session-trigger-icon {
+	display: flex;
+	align-items: center;
+	color: var(--text-muted);
+	transition: transform 0.15s ease;
+}
+
+.kimichu-session-trigger-open .kimichu-session-trigger-icon {
+	transform: rotate(180deg);
+}
+
+.kimichu-session-list {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	max-height: 300px;
+	overflow-y: auto;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 100;
+	/* Анимация появления */
+	opacity: 0;
+	transform: translateY(-8px);
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.kimichu-session-list-open {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.kimichu-session-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	cursor: pointer;
+	transition: background 0.1s ease;
+}
+
+.kimichu-session-item:hover {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-session-item-active {
+	background: var(--background-secondary);
+}
+
+.kimichu-session-title {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 13px;
+	color: var(--text-normal);
+}
+
+.kimichu-session-delete {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4px;
+	background: transparent;
+	border: none;
+	border-radius: 4px;
+	color: var(--text-muted);
+	cursor: pointer;
+	opacity: 0;
+	transition: all 0.15s ease;
+}
+
+.kimichu-session-item:hover .kimichu-session-delete {
+	opacity: 1;
+}
+
+.kimichu-session-delete:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-error);
+}
+
+/* Session running indicator (spinner) */
+.kimichu-session-spinner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	color: var(--interactive-accent);
+	animation: kimichu-spin 1s linear infinite;
+	flex-shrink: 0;
+}
+
+.kimichu-session-item-running {
+	background: var(--background-secondary-alt);
+}
+
+@keyframes kimichu-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+/* Session list scrollbar */
+.kimichu-session-list::-webkit-scrollbar {
+	width: 6px;
+}
+
+.kimichu-session-list::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.kimichu-session-list::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+/* Messages Area */
+.kimichu-messages {
+	flex: 1;
+	overflow-y: auto;
+	padding: 32px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Welcome Message */
+.kimichu-welcome {
+	text-align: center;
+	padding: 40px 24px;
+	color: var(--text-muted);
+	max-width: 400px;
+	margin: 0 auto;
+}
+
+.kimichu-welcome-title {
+	margin: 0 0 8px 0;
+	color: var(--text-normal);
+	font-size: 22px;
+	font-weight: 600;
+}
+
+.kimichu-welcome-subtitle {
+	margin: 0 0 24px 0;
+	font-size: 14px;
+	color: var(--text-muted);
+}
+
+.kimichu-welcome-features {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 24px;
+	text-align: left;
+}
+
+.kimichu-welcome-feature {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	font-size: 13px;
+	color: var(--text-normal);
+	transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.kimichu-welcome-feature:hover {
+	background: var(--background-secondary-alt);
+	transform: translateX(4px);
+}
+
+.kimichu-welcome-feature-icon {
+	display: flex;
+	color: var(--interactive-accent);
+	flex-shrink: 0;
+}
+
+.kimichu-welcome-feature-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.kimichu-welcome-hint {
+	font-size: 12px;
+	color: var(--text-muted);
+	margin: 0 0 8px 0;
+	padding: 8px 12px;
+	background: var(--background-secondary-alt);
+	border-radius: 6px;
+	display: inline-block;
+}
+
+.kimichu-welcome-joke {
+	font-size: 12px;
+	color: var(--text-faint);
+	margin: 16px 0 0 0;
+	font-style: italic;
+}
+
+/* Message Bubbles */
+.kimichu-message {
+	max-width: 90%;
+	padding: 12px 16px;
+	border-radius: 12px;
+	font-size: 14px;
+	line-height: 1.6;
+	/* Анимация появления */
+	animation: kimichu-message-appear 0.3s ease;
+}
+
+@keyframes kimichu-message-appear {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.kimichu-message-user {
+	align-self: flex-end;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-bottom-right-radius: 4px;
+}
+
+.kimichu-message-assistant {
+	align-self: flex-start;
+	background: var(--background-secondary);
+	color: var(--text-normal);
+	border-bottom-left-radius: 4px;
+}
+
+.kimichu-message-error {
+	align-self: center;
+	background: var(--background-modifier-error);
+	color: var(--text-error);
+	font-size: 13px;
+	padding: 8px 16px;
+	border-radius: 8px;
+}
+
+/* Message Actions - buttons under message */
+.kimichu-message-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+	flex-wrap: wrap;
+}
+
+/* Action buttons with icon + text */
+.kimichu-action-btn-with-text {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	color: var(--text-muted);
+	cursor: pointer;
+	font-size: 12px;
+	font-family: var(--font-text);
+	transition: all 0.15s ease;
+}
+
+.kimichu-action-btn-with-text:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-action-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+}
+
+.kimichu-action-text {
+	white-space: nowrap;
+}
+
+.kimichu-action-btn-success {
+	color: var(--text-success);
+	border-color: var(--text-success);
+}
+
+.kimichu-action-btn-success .kimichu-action-icon {
+	color: var(--text-success);
+}
+
+/* Expanded prompt for slash commands */
+.kimichu-expanded-prompt {
+	margin-top: 8px;
+	padding: 8px 12px;
+	background: rgba(0, 0, 0, 0.15);
+	border-radius: 6px;
+	font-size: 12px;
+	color: var(--text-on-accent);
+	opacity: 0.85;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+/* Message Content */
+.kimichu-message-content {
+	word-wrap: break-word;
+}
+
+.kimichu-message-content p {
+	margin: 0 0 8px 0;
+}
+
+.kimichu-message-content p:last-child {
+	margin-bottom: 0;
+}
+
+/* Code blocks in messages */
+.kimichu-message-content pre {
+	background: var(--background-primary);
+	padding: 12px;
+	border-radius: 6px;
+	overflow-x: auto;
+	margin: 8px 0;
+}
+
+.kimichu-message-content code {
+	font-family: var(--font-monospace);
+	font-size: 13px;
+}
+
+.kimichu-message-content :not(pre) > code {
+	background: var(--background-primary);
+	padding: 2px 6px;
+	border-radius: 4px;
+}
+
+/* Disable cursor but ALLOW text selection */
+.kimichu-message-content,
+.kimichu-message-content *,
+.kimichu-message *,
+.kimichu-messages-container * {
+	caret-color: transparent !important;
+	outline: none !important;
+}
+
+.kimichu-message-content [contenteditable],
+.kimichu-message-content [contenteditable="true"] {
+	caret-color: transparent !important;
+	-webkit-user-modify: read-only !important;
+	user-modify: read-only !important;
+}
+
+/* Allow text selection in completed messages */
+.kimichu-message:not(.kimichu-message-streaming) .kimichu-message-content {
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+/* Preserve formatting in user messages (line breaks, indents) */
+.kimichu-message-user .kimichu-message-content {
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+/* Loading dots */
+.kimichu-loader {
+	display: flex;
+	gap: 4px;
+	padding: 4px 0;
+}
+
+.kimichu-loader-dot {
+	width: 8px;
+	height: 8px;
+	background: var(--text-muted);
+	border-radius: 50%;
+	animation: kimichu-bounce 1.4s ease-in-out infinite both;
+}
+
+.kimichu-loader-dot:nth-child(1) {
+	animation-delay: -0.32s;
+}
+
+.kimichu-loader-dot:nth-child(2) {
+	animation-delay: -0.16s;
+}
+
+@keyframes kimichu-bounce {
+	0%, 80%, 100% {
+		transform: scale(0.6);
+		opacity: 0.5;
+	}
+	40% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* Hide caret AND disable selection during streaming */
+.kimichu-message-streaming .kimichu-message-content {
+	caret-color: transparent;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.kimichu-message-streaming .kimichu-message-content * {
+	caret-color: transparent;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/* Status Bar */
+.kimichu-status {
+	padding: 8px 16px;
+	font-size: 12px;
+	color: var(--text-muted);
+	border-top: 1px solid var(--background-modifier-border);
+	min-height: 20px;
+}
+
+.kimichu-status-loading {
+	color: var(--text-accent);
+}
+
+.kimichu-status-error {
+	color: var(--text-error);
+}
+
+/* Input Area */
+.kimichu-input-area {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 16px;
+	background: var(--background-primary);
+	position: relative;
+	z-index: 10;
+}
+
+/* Fade gradient above input area */
+.kimichu-input-area::before {
+	content: "";
+	position: absolute;
+	top: -24px;
+	left: 0;
+	right: 0;
+	height: 24px;
+	background: linear-gradient(to top, var(--background-primary), transparent);
+	pointer-events: none;
+	z-index: 5;
+}
+
+.kimichu-input {
+	width: 100%;
+	min-height: 40px;
+	max-height: 200px;
+	padding: 10px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-text);
+	font-size: 14px;
+	line-height: 1.5;
+	resize: none;
+	overflow-y: hidden;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kimichu-input:hover:not(:disabled):not(:focus) {
+	border-color: var(--interactive-accent-hover);
+}
+
+.kimichu-input:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+.kimichu-input::placeholder {
+	color: var(--text-muted);
+}
+
+.kimichu-input:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* Context Indicator */
+.kimichu-context-indicator {
+	display: none;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+	margin-bottom: 8px;
+}
+
+.kimichu-context-indicator.kimichu-context-active {
+	display: flex;
+}
+
+.kimichu-context-icon {
+	display: flex;
+	align-items: center;
+	color: var(--text-accent);
+}
+
+.kimichu-context-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 200px;
+	flex: 1;
+}
+
+.kimichu-context-remove {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 4px;
+	padding: 2px;
+	background: transparent;
+	border: none;
+	border-radius: 4px;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.kimichu-context-remove:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-error);
+}
+
+.kimichu-button-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.kimichu-button-group {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Model Selector */
+.kimichu-model-selector {
+	display: flex;
+	align-items: center;
+}
+
+.kimichu-model-select {
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	appearance: none !important;
+	padding: 6px 28px 6px 10px !important;
+	height: 32px !important;
+	min-height: 32px !important;
+	max-height: 32px !important;
+	background-color: var(--background-primary) !important;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 8px center !important;
+	border: 1px solid var(--background-modifier-border) !important;
+	border-radius: 6px !important;
+	color: var(--text-normal) !important;
+	font-size: 13px !important;
+	font-family: var(--font-text) !important;
+	cursor: pointer !important;
+	min-width: 100px !important;
+	box-sizing: border-box !important;
+	transition: all 0.15s ease !important;
+	vertical-align: middle !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+}
+
+.kimichu-model-select option {
+	background: var(--background-primary);
+	color: var(--text-normal);
+	padding: 8px;
+}
+
+.kimichu-model-select:hover {
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-model-select:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+.kimichu-model-select:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.kimichu-model-select:disabled:hover {
+	border-color: var(--background-modifier-border);
+}
+
+.kimichu-send-btn {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background: var(--background-primary);
+	color: var(--text-muted);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.kimichu-send-btn svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+
+.kimichu-send-btn:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+}
+
+.kimichu-send-btn-stop {
+	background: var(--text-error);
+}
+
+.kimichu-send-btn-stop:hover {
+	background: var(--text-error);
+	opacity: 0.9;
+}
+
+/* Loading state with spinner */
+@keyframes kimichu-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+.kimichu-send-btn-loading {
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.kimichu-send-btn-loading svg {
+	animation: kimichu-spin 1s linear infinite;
+}
+
+.kimichu-send-btn-loading:hover {
+	background: var(--text-error);
+	color: var(--text-on-accent);
+}
+
+.kimichu-send-btn-loading:hover svg {
+	animation: none;
+}
+
+/* Settings Page */
+.kimichu-settings-info {
+	background: var(--background-secondary);
+	padding: 16px;
+	border-radius: 8px;
+	margin-top: 16px;
+}
+
+.kimichu-settings-info p {
+	margin: 0 0 12px 0;
+}
+
+.kimichu-settings-info ol {
+	margin: 12px 0;
+	padding-left: 24px;
+}
+
+.kimichu-settings-info li {
+	margin: 8px 0;
+	font-family: var(--font-monospace);
+	font-size: 13px;
+}
+
+.kimichu-settings-note {
+	color: var(--text-muted);
+	font-size: 13px;
+	font-style: italic;
+}
+
+/* Agent Personalization Textarea */
+.kimichu-textarea-container {
+	margin-top: 4px;
+	margin-bottom: 16px;
+}
+
+.kimichu-settings-textarea {
+	width: 100%;
+	min-height: 60px;
+	padding: 10px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-text);
+	font-size: 14px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.kimichu-settings-textarea:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+.kimichu-settings-textarea::placeholder {
+	color: var(--text-faint);
+}
+
+/* Getting Started Collapsible Section */
+.kimichu-getting-started-header {
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+	user-select: none;
+	margin-top: 24px;
+}
+
+.kimichu-getting-started-header:hover {
+	opacity: 0.8;
+}
+
+.kimichu-getting-started-header h3 {
+	margin: 0;
+}
+
+.kimichu-getting-started-chevron {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	margin-right: 8px;
+	color: var(--text-muted);
+}
+
+.kimichu-getting-started-chevron svg {
+	width: 16px;
+	height: 16px;
+}
+
+.kimichu-getting-started-content {
+	margin-top: 8px;
+}
+
+.kimichu-getting-started-actions {
+	margin-top: 16px;
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* Scrollbar styling */
+.kimichu-messages::-webkit-scrollbar {
+	width: 8px;
+}
+
+.kimichu-messages::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.kimichu-messages::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.kimichu-messages::-webkit-scrollbar-thumb:hover {
+	background: var(--background-modifier-border-hover);
+}
+
+/* Input Wrapper for Autocomplete Positioning */
+.kimichu-input-wrapper {
+	position: relative;
+	width: 100%;
+}
+
+/* Autocomplete Popup */
+.kimichu-autocomplete {
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	right: 0;
+	margin-bottom: 4px;
+	max-height: 320px;  /* +60% от 200px для команд */
+	overflow-y: auto;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 100;
+	/* Анимация появления */
+	opacity: 0;
+	transform: translateY(8px);
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Без ограничения высоты для меню моделей - показываем все */
+.kimichu-autocomplete.kimichu-model-autocomplete {
+	max-height: none;
+	overflow-y: visible;
+}
+
+.kimichu-autocomplete.kimichu-autocomplete-visible {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.kimichu-autocomplete-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	cursor: pointer;
+	transition: background 0.1s ease;
+}
+
+.kimichu-autocomplete-item:hover,
+.kimichu-autocomplete-item-selected {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-autocomplete-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	color: var(--text-muted);
+	flex-shrink: 0;
+}
+
+.kimichu-autocomplete-item-selected .kimichu-autocomplete-icon {
+	color: var(--interactive-accent);
+}
+
+.kimichu-autocomplete-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+}
+
+.kimichu-autocomplete-name {
+	font-weight: 500;
+	font-size: 14px;
+	color: var(--text-normal);
+}
+
+.kimichu-autocomplete-desc {
+	font-size: 12px;
+	color: var(--text-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Autocomplete separator */
+.kimichu-autocomplete-separator {
+	height: 1px;
+	background: var(--background-modifier-border);
+	margin: 6px 0;
+}
+
+/* Thinking toggle in model menu */
+.kimichu-thinking-item {
+	display: flex;
+	align-items: center;
+}
+
+.kimichu-thinking-switch {
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
+.kimichu-thinking-switch-track {
+	width: 36px;
+	height: 20px;
+	background: var(--background-modifier-border);
+	border-radius: 10px;
+	position: relative;
+	transition: background 0.2s ease;
+	cursor: pointer;
+}
+
+.kimichu-thinking-switch-track.kimichu-thinking-switch-on {
+	background: var(--interactive-accent);
+}
+
+.kimichu-thinking-switch-thumb {
+	width: 16px;
+	height: 16px;
+	background: var(--text-on-accent);
+	border-radius: 50%;
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	transition: transform 0.2s ease;
+}
+
+.kimichu-thinking-switch-track.kimichu-thinking-switch-on .kimichu-thinking-switch-thumb {
+	transform: translateX(16px);
+}
+
+/* Autocomplete scrollbar */
+.kimichu-autocomplete::-webkit-scrollbar {
+	width: 6px;
+}
+
+.kimichu-autocomplete::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.kimichu-autocomplete::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+/* Mention Autocomplete - inherits from .kimichu-autocomplete */
+.kimichu-mention-autocomplete {
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	right: 0;
+	margin-bottom: 4px;
+	max-height: 200px;
+	overflow-y: auto;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 100;
+	/* Анимация появления */
+	opacity: 0;
+	transform: translateY(8px);
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.kimichu-mention-autocomplete.kimichu-autocomplete-visible {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.kimichu-mention-autocomplete::-webkit-scrollbar {
+	width: 6px;
+}
+
+.kimichu-mention-autocomplete::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.kimichu-mention-autocomplete::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+/* Modal Styles */
+.kimichu-prompt-container {
+	margin-top: 8px;
+}
+
+.kimichu-prompt-textarea {
+	width: 100%;
+	min-height: 100px;
+	padding: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-text);
+	font-size: 14px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.kimichu-prompt-textarea:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-modal-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ============================================================================
+   CLAUDE.md Editor (Settings)
+   ============================================================================ */
+
+.kimichu-claudemd-container {
+	margin-top: 12px;
+}
+
+.kimichu-claudemd-textarea {
+	width: 100%;
+	min-height: 200px;
+	padding: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-monospace);
+	font-size: 13px;
+	line-height: 1.6;
+	resize: vertical;
+}
+
+.kimichu-claudemd-textarea:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+.kimichu-claudemd-buttons {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.kimichu-claudemd-modal {
+	width: 525px;
+	max-width: 85vw;
+}
+
+.kimichu-claudemd-modal .kimichu-claudemd-textarea {
+	min-height: 350px;
+}
+
+/* ============================================================================
+   Thinking Toggle Button
+   ============================================================================ */
+
+.kimichu-thinking-toggle-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 4px 10px;
+	height: 32px;
+	border-radius: 6px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	font-size: 13px;
+}
+
+.kimichu-thinking-toggle-btn:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+}
+
+.kimichu-thinking-toggle-btn svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+
+.kimichu-thinking-toggle-btn.kimichu-thinking-toggle-active {
+	background: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.kimichu-thinking-toggle-btn.kimichu-thinking-toggle-active:hover {
+	border-color: var(--interactive-accent-hover);
+}
+
+.kimichu-thinking-toggle-btn.kimichu-btn-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* ============================================================================
+   Compact Animation Overlay
+   ============================================================================ */
+
+.kimichu-compact-overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	background: var(--background-primary-alt);
+	opacity: 0.95;
+	z-index: 50;
+}
+
+.kimichu-compact-spinner {
+	width: 24px;
+	height: 24px;
+	border: 2px solid var(--background-modifier-border);
+	border-top-color: var(--interactive-accent);
+	border-radius: 50%;
+	animation: kimichu-spin 0.8s linear infinite;
+}
+
+@keyframes kimichu-spin {
+	to { transform: rotate(360deg); }
+}
+
+.kimichu-compact-text {
+	font-size: 14px;
+	color: var(--text-muted);
+	text-align: center;
+	max-width: 80%;
+}
+
+/* System message */
+.kimichu-message-system {
+	justify-content: center;
+	padding: 8px 0;
+}
+
+.kimichu-message-system .kimichu-message-content {
+	background: none;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-style: italic;
+}
+
+/* ============================================================================
+   Icon-only Action Buttons
+   ============================================================================ */
+
+.kimichu-action-btn-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.kimichu-action-btn-icon:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-action-btn-icon.kimichu-action-btn-success {
+	color: var(--text-success);
+	border-color: var(--text-success);
+}
+
+/* ============================================================================
+   Provider Indicator
+   ============================================================================ */
+
+.kimichu-provider-indicator {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 8px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	font-size: 11px;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.kimichu-provider-indicator:hover {
+	background: var(--background-modifier-hover);
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.kimichu-provider-indicator-icon {
+	display: flex;
+	align-items: center;
+	color: var(--text-accent);
+}
+
+.kimichu-provider-indicator-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.kimichu-provider-indicator-name {
+	font-weight: 500;
+}
+
+/* ============================================================================
+   Model Indicator
+   ============================================================================ */
+
+.kimichu-model-indicator {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 10px;
+	height: 32px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	font-size: 13px;
+	color: var(--text-normal);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	box-sizing: border-box;
+}
+
+.kimichu-model-indicator:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+}
+
+.kimichu-model-indicator-locked {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.kimichu-model-indicator-locked:hover {
+	background: var(--background-primary);
+	border-color: var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.kimichu-model-indicator-icon {
+	display: flex;
+	align-items: center;
+	color: var(--text-accent);
+}
+
+.kimichu-model-indicator-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.kimichu-model-indicator-name {
+	font-weight: 500;
+}
+
+/* ============================================================================
+   Tool Steps (Agent Actions)
+   ============================================================================ */
+
+.kimichu-tool-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 8px 0;
+	max-width: 90%;
+	align-self: flex-start;
+}
+
+.kimichu-tool-step {
+	display: flex;
+	flex-direction: column;
+	background: var(--background-secondary-alt);
+	border-radius: 6px;
+	font-size: 12px;
+	color: var(--text-muted);
+	animation: kimichu-fade-in 0.2s ease;
+	overflow: hidden;
+}
+
+.kimichu-tool-step-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-tool-step-header:hover {
+	background: var(--background-modifier-hover);
+}
+
+@keyframes kimichu-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.kimichu-tool-step-icon {
+	display: flex;
+	align-items: center;
+	color: var(--text-accent);
+	flex-shrink: 0;
+}
+
+.kimichu-tool-step-text {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kimichu-tool-step-expand {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+	color: var(--text-faint);
+	transition: transform 0.2s ease;
+}
+
+.kimichu-tool-step.expanded .kimichu-tool-step-expand {
+	transform: rotate(180deg);
+}
+
+.kimichu-tool-step-details {
+	padding: 8px 12px 10px 36px;
+	background: var(--background-primary);
+	border-top: 1px solid var(--background-modifier-border);
+	font-size: 11px;
+	font-family: var(--font-monospace);
+	color: var(--text-muted);
+}
+
+.kimichu-tool-step-details div {
+	margin-bottom: 4px;
+}
+
+.kimichu-tool-step-details div:last-child {
+	margin-bottom: 0;
+}
+
+.kimichu-tool-step-details pre {
+	margin: 0;
+	padding: 8px;
+	background: var(--background-secondary);
+	border-radius: 4px;
+	font-size: 10px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+/* No-collapse tool step (e.g., todo_list) */
+.kimichu-tool-step-no-collapse .kimichu-tool-step-header {
+	cursor: default;
+}
+
+.kimichu-tool-step-no-collapse .kimichu-tool-step-header:hover {
+	background: transparent;
+}
+
+/* Todo list items */
+.kimichu-todo-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+	font-family: var(--font-text);
+	font-size: 12px;
+}
+
+.kimichu-todo-item input[type="checkbox"] {
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	accent-color: var(--interactive-accent);
+	pointer-events: none;
+}
+
+.kimichu-todo-text {
+	color: var(--text-normal);
+}
+
+.kimichu-todo-item input[type="checkbox"]:checked + .kimichu-todo-text {
+	color: var(--text-muted);
+	text-decoration: line-through;
+}
+
+/* ============================================================================
+   Thinking Block (Agent Steps)
+   ============================================================================ */
+
+.kimichu-thinking-block {
+	margin: 8px 0;
+	max-width: 90%;
+	align-self: flex-start;
+	animation: kimichu-thinking-appear 0.3s ease forwards;
+}
+
+@keyframes kimichu-thinking-appear {
+	from {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.kimichu-thinking-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	background: var(--background-secondary);
+	border-radius: 8px 8px 0 0;
+	border: 1px solid var(--background-modifier-border);
+	border-bottom: none;
+}
+
+.kimichu-thinking-icon {
+	display: flex;
+	align-items: center;
+	color: var(--text-accent);
+	animation: kimichu-pulse 2s ease-in-out infinite;
+}
+
+@keyframes kimichu-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.5; }
+}
+
+.kimichu-thinking-text {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--text-muted);
+	animation: kimichu-thinking-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes kimichu-thinking-shimmer {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.5; }
+}
+
+.kimichu-thinking-steps {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-top: none;
+	border-radius: 0 0 8px 8px;
+}
+
+.kimichu-thinking-steps:empty {
+	display: none;
+}
+
+/* Streaming text inside thinking block */
+.kimichu-streaming-text {
+	padding: 8px 4px;
+	color: var(--text-normal);
+	font-size: 14px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+/* Intermediate text - plain text without markdown or buttons */
+.kimichu-intermediate-text {
+	padding: 12px 16px;
+	margin-top: 8px;
+	color: var(--text-muted);
+	font-size: 13px;
+	line-height: 1.6;
+	font-style: italic;
+	background: var(--background-primary);
+	border-left: 3px solid var(--background-modifier-border);
+	border-radius: 4px;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+/* Hide header border-radius when steps exist */
+.kimichu-thinking-block:has(.kimichu-thinking-steps:not(:empty)) .kimichu-thinking-header {
+	border-radius: 8px 8px 0 0;
+}
+
+/* Full border-radius when no steps */
+.kimichu-thinking-block:has(.kimichu-thinking-steps:empty) .kimichu-thinking-header {
+	border-radius: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Stop animation when thinking is done */
+.kimichu-thinking-block.kimichu-thinking-done .kimichu-thinking-icon {
+	animation: none;
+	opacity: 0.6;
+}
+
+.kimichu-thinking-block.kimichu-thinking-done .kimichu-thinking-text {
+	animation: none;
+	opacity: 0.6;
+}
+
+/* Hide caret/cursor in thinking blocks */
+.kimichu-thinking-block {
+	caret-color: transparent;
+	user-select: none;
+}
+
+.kimichu-thinking-block * {
+	caret-color: transparent;
+}
+
+/* ============================================================================
+   Codex Reasoning Visualization
+   ============================================================================ */
+
+.kimichu-reasoning-step {
+	background: var(--background-secondary);
+	border-left: 3px solid var(--interactive-accent);
+	padding: 10px 14px;
+	margin: 8px 0;
+	border-radius: 0 6px 6px 0;
+}
+
+.kimichu-reasoning-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.kimichu-reasoning-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--interactive-accent);
+}
+
+.kimichu-reasoning-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.kimichu-reasoning-title {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--text-accent);
+}
+
+.kimichu-reasoning-summary {
+	margin: 8px 0;
+}
+
+.kimichu-reasoning-point {
+	font-size: 12px;
+	color: var(--text-muted);
+	line-height: 1.5;
+	padding: 2px 0;
+}
+
+.kimichu-reasoning-details {
+	margin-top: 8px;
+}
+
+.kimichu-reasoning-toggle {
+	font-size: 11px;
+	color: var(--text-faint);
+	cursor: pointer;
+	padding: 4px 0;
+	user-select: none;
+}
+
+.kimichu-reasoning-toggle:hover {
+	color: var(--text-muted);
+}
+
+.kimichu-reasoning-content {
+	font-size: 11px;
+	color: var(--text-faint);
+	white-space: pre-wrap;
+	margin-top: 8px;
+	padding: 10px;
+	background: var(--background-primary);
+	border-radius: 4px;
+	max-height: 300px;
+	overflow-y: auto;
+	line-height: 1.5;
+}
+
+/* ============================================================================
+   Tool Grouping (consecutive same-type commands)
+   ============================================================================ */
+
+.kimichu-tool-step-counter {
+	font-size: 10px;
+	color: var(--text-accent);
+	background: var(--background-modifier-border);
+	padding: 2px 6px;
+	border-radius: 10px;
+	margin-left: 4px;
+	font-weight: 600;
+}
+
+/* Separator removed - tool details now inline */
+
+/* ============================================================================
+   Reasoning Group (merged consecutive thinking blocks)
+   ============================================================================ */
+
+.kimichu-reasoning-group {
+	background: var(--background-secondary);
+	border-left: 3px solid var(--interactive-accent);
+	border-radius: 0 8px 8px 0;
+	margin: 8px 0;
+	overflow: hidden;
+	animation: kimichu-group-appear 0.3s ease forwards;
+}
+
+/* Tool steps group - always expanded, fixed width */
+.kimichu-tool-steps-group {
+	width: 100%;
+	max-width: 100%;
+}
+
+/* Non-collapsible header - no pointer cursor, no hover */
+.kimichu-reasoning-group-header.kimichu-no-collapse {
+	cursor: default;
+}
+
+.kimichu-reasoning-group-header.kimichu-no-collapse:hover {
+	background: transparent;
+}
+
+@keyframes kimichu-group-appear {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.kimichu-reasoning-group-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-reasoning-group-header:hover {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-reasoning-group-title {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--text-accent);
+	flex: 1;
+}
+
+.kimichu-reasoning-group-counter {
+	font-size: 10px;
+	color: var(--interactive-accent);
+	background: var(--background-modifier-border);
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-weight: 600;
+}
+
+.kimichu-reasoning-group-expand {
+	display: flex;
+	align-items: center;
+	color: var(--text-faint);
+	transition: transform 0.2s ease;
+}
+
+.kimichu-reasoning-group.expanded .kimichu-reasoning-group-expand {
+	transform: rotate(180deg);
+}
+
+.kimichu-reasoning-group-content {
+	padding: 10px 14px 14px 14px;
+	background: var(--background-secondary);
+	font-size: 12px;
+	color: var(--text-muted);
+	line-height: 1.6;
+}
+
+/* Simple text blocks inside reasoning group */
+.kimichu-reasoning-text {
+	display: inline;
+}
+
+.kimichu-reasoning-text strong {
+	color: var(--text-normal);
+	font-weight: 600;
+}
+
+/* Tool steps inside collapsible group (unified with reasoning groups) */
+.kimichu-tool-steps-content {
+	padding: 8px 14px 12px 14px;
+}
+
+.kimichu-tool-step-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 8px;
+	margin: 0 -8px;
+	font-size: 12px;
+	color: var(--text-muted);
+	border-radius: 4px;
+	animation: kimichu-step-appear 0.3s ease forwards;
+	transition: all 0.15s ease;
+}
+
+.kimichu-tool-step-item:hover {
+	background: var(--background-modifier-hover);
+	transform: translateX(4px);
+}
+
+@keyframes kimichu-step-appear {
+	from {
+		opacity: 0;
+		transform: translateX(-8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.kimichu-tool-step-item .kimichu-tool-step-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	color: var(--text-faint);
+	flex-shrink: 0;
+}
+
+.kimichu-tool-step-item .kimichu-tool-step-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.kimichu-tool-step-item .kimichu-tool-step-text {
+	flex: 1;
+	line-height: 1.4;
+}
+
+/* Tool detail lines (simple, no JSON wrapper) */
+.kimichu-tool-detail-line {
+	font-size: 11px;
+	color: var(--text-faint);
+	padding: 2px 0;
+	font-family: var(--font-monospace);
+	word-break: break-all;
+}
+
+/* ============================================================================
+   File Name Modal
+   ============================================================================ */
+
+.kimichu-filename-input {
+	width: 100%;
+	padding: 10px 12px;
+	margin: 12px 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 14px;
+	font-family: var(--font-text);
+}
+
+.kimichu-filename-input:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+/* ============================================================================
+   File Attachment
+   ============================================================================ */
+
+/* Attach button */
+.kimichu-attach-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 4px 10px;
+	height: 32px;
+	border-radius: 6px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	font-size: 13px;
+}
+
+.kimichu-attach-btn:hover {
+	border-color: var(--interactive-accent);
+	color: var(--text-normal);
+}
+
+.kimichu-attach-btn svg {
+	width: 16px !important;
+	height: 16px !important;
+}
+
+.kimichu-file-input-hidden {
+	display: none !important;
+}
+
+/* Context chips for attached files */
+.kimichu-context-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	background: var(--background-modifier-border);
+	border: none;
+	border-radius: 6px;
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.kimichu-context-chip .kimichu-context-icon {
+	display: flex;
+	align-items: center;
+	width: 14px;
+	height: 14px;
+	color: var(--text-muted);
+}
+
+.kimichu-context-chip .kimichu-context-name {
+	color: var(--text-muted);
+	max-width: 150px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kimichu-context-chip .kimichu-context-remove {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	width: 14px;
+	height: 14px;
+	border: none;
+	background: transparent;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+
+/* Message context indicator (active file) */
+.kimichu-message-context {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 4px 8px;
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+	border-left: 2px solid var(--text-accent);
+	font-size: 11px;
+	color: var(--text-accent);
+}
+
+.kimichu-message-context .kimichu-context-icon {
+	display: flex;
+	align-items: center;
+	width: 12px;
+	height: 12px;
+}
+
+.kimichu-message-context .kimichu-context-label {
+	font-weight: 500;
+}
+
+/* Message attachments container */
+.kimichu-message-attachments {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+/* Individual attachment chip */
+.kimichu-attachment-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px;
+	background: var(--background-secondary);
+	border-radius: 4px;
+	font-size: 11px;
+	color: var(--text-muted);
+}
+
+.kimichu-attachment-chip .kimichu-attachment-icon {
+	display: flex;
+	align-items: center;
+	width: 12px;
+	height: 12px;
+	color: var(--text-muted);
+}
+
+.kimichu-attachment-chip .kimichu-attachment-name {
+	max-width: 150px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ============================================================================
+   Usage Section (Settings)
+   ============================================================================ */
+
+.kimichu-usage-section {
+	padding: 16px;
+	margin-bottom: 24px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+}
+
+.kimichu-usage-section h3 {
+	margin-top: 0;
+	margin-bottom: 12px;
+}
+
+.kimichu-usage-loading {
+	padding: 12px;
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.kimichu-usage-error {
+	padding: 12px;
+	color: var(--text-error);
+	background: var(--background-modifier-error);
+	border-radius: 4px;
+}
+
+.kimichu-usage-subscription .setting-item-description {
+	font-weight: 600;
+	color: var(--text-accent);
+}
+
+.kimichu-usage-period {
+	padding: 8px 0;
+	margin-bottom: 16px;
+	font-size: 0.9em;
+	color: var(--text-muted);
+}
+
+/* Usage statistics */
+.kimichu-usage-stats {
+	margin-bottom: 16px;
+}
+
+.kimichu-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+}
+
+.kimichu-stat-item {
+	text-align: center;
+	padding: 12px 8px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+}
+
+.kimichu-stat-value {
+	font-size: 1.3em;
+	font-weight: 600;
+	color: var(--text-accent);
+}
+
+.kimichu-stat-label {
+	font-size: 0.85em;
+	color: var(--text-muted);
+	margin-top: 4px;
+}
+
+/* Inline Stats (compact) */
+.kimichu-stats-inline {
+	display: flex;
+	gap: 24px;
+	padding: 8px 0;
+}
+
+.kimichu-stat-inline {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.kimichu-stat-inline-label {
+	font-size: 13px;
+	color: var(--text-muted);
+}
+
+.kimichu-stat-inline-value {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-accent);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Rate Limit Message
+   ============================================================================ */
+
+.kimichu-message-rate-limit {
+	align-self: center;
+	max-width: 85%;
+	padding: 16px;
+	background: linear-gradient(135deg, var(--background-modifier-error) 0%, var(--background-secondary) 100%);
+	border: 1px solid var(--text-error);
+	border-radius: 12px;
+}
+
+.kimichu-rate-limit-content {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.kimichu-rate-limit-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	background: var(--text-error);
+	color: var(--background-primary);
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.kimichu-rate-limit-text {
+	flex: 1;
+}
+
+.kimichu-rate-limit-title {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--text-error);
+	margin-bottom: 4px;
+}
+
+.kimichu-rate-limit-message {
+	font-size: 13px;
+	color: var(--text-muted);
+	line-height: 1.5;
+}
+
+/* ============================================================================
+   CLI Status Indicator (Settings)
+   ============================================================================ */
+
+/* CLI Status Container - fixed structure to prevent layout jumps */
+.kimichu-cli-status-container {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+/* Status row: version info + refresh button */
+.kimichu-cli-status-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 14px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	min-height: 42px;
+}
+
+.kimichu-cli-status-info {
+	flex: 1;
+}
+
+.kimichu-cli-status-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+}
+
+.kimichu-cli-status-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+}
+
+.kimichu-cli-status-success {
+	color: var(--text-success);
+}
+
+.kimichu-cli-status-error {
+	color: var(--text-error);
+}
+
+.kimichu-cli-status-checking {
+	color: var(--text-muted);
+	font-style: italic;
+}
+
+.kimichu-cli-status-checking .kimichu-cli-status-icon svg {
+	animation: kimichu-spin 1s linear infinite;
+}
+
+@keyframes kimichu-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+/* Refresh button - icon style */
+.kimichu-cli-refresh-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	color: var(--text-muted);
+	transition: all 0.15s ease;
+}
+
+.kimichu-cli-refresh-btn:hover {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.kimichu-cli-refresh-btn svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* Content area for terminal/install buttons */
+.kimichu-cli-status-content {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* Terminal section with description - button on the right */
+.kimichu-cli-terminal-section {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.kimichu-terminal-desc {
+	margin: 0 !important;
+	flex: 1;
+}
+
+/* Install hint section */
+.kimichu-install-hint {
+	margin-top: 12px;
+	margin-bottom: 16px;
+}
+
+.kimichu-install-hint p {
+	margin: 0 0 8px 0;
+}
+
+.kimichu-install-command {
+	display: block;
+	padding: 8px 12px;
+	margin-top: 8px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	font-family: var(--font-monospace);
+	font-size: 12px;
+	color: var(--text-accent);
+	white-space: pre;
+	overflow-x: auto;
+}
+
+/* Button icon positioning */
+.kimichu-btn-icon-left {
+	display: inline-flex;
+	align-items: center;
+	margin-right: 6px;
+}
+
+/* ============================================================================
+   Agent Cards (Settings)
+   ============================================================================ */
+
+.kimichu-agents-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 24px;
+	margin-bottom: 12px;
+	position: relative;
+}
+
+.kimichu-agents-header h3 {
+	margin: 0;
+}
+
+/* Text button for adding agents */
+.kimichu-add-agent-text-btn {
+	background: none;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	padding: 4px 12px;
+	font-size: 13px;
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.kimichu-add-agent-text-btn:hover {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-add-agent-dropdown {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	min-width: 180px;
+	padding: 6px 0;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 100;
+}
+
+.kimichu-add-agent-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 14px;
+	cursor: pointer;
+	font-size: 13px;
+	color: var(--text-normal);
+	transition: background 0.1s ease;
+}
+
+.kimichu-add-agent-item:hover {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-add-agent-item-disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.kimichu-add-agent-item-disabled:hover {
+	background: transparent;
+}
+
+.kimichu-coming-soon,
+.kimichu-already-added {
+	font-size: 10px;
+	color: var(--text-faint);
+	padding: 2px 6px;
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+/* Agent Cards Container */
+.kimichu-agents-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+/* Individual Agent Card */
+.kimichu-agent-card {
+	padding: 12px 16px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	transition: all 0.15s ease;
+}
+
+.kimichu-agent-card:hover {
+	border-color: var(--interactive-accent-hover);
+}
+
+.kimichu-agent-card-disabled {
+	opacity: 0.6;
+}
+
+.kimichu-agent-card-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.kimichu-agent-card-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	background: var(--background-modifier-border);
+	border-radius: 6px;
+	color: var(--text-accent);
+	flex-shrink: 0;
+}
+
+/* Name display mode (text + edit button) */
+.kimichu-agent-card-name-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.kimichu-agent-card-name-text {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kimichu-agent-card-edit-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	border: none;
+	background: transparent;
+	color: var(--text-faint);
+	cursor: pointer;
+	transition: color 0.15s ease;
+	padding: 0;
+	opacity: 0.5;
+}
+
+.kimichu-agent-card-edit-btn:hover {
+	color: var(--text-muted);
+	opacity: 1;
+}
+
+.kimichu-agent-card-edit-btn svg {
+	width: 12px;
+	height: 12px;
+}
+
+.kimichu-agent-card-save-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 4px;
+	border: none;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	padding: 0;
+}
+
+.kimichu-agent-card-save-btn:hover {
+	filter: brightness(1.1);
+}
+
+/* Name edit mode (input + save button) */
+.kimichu-agent-card-name-input {
+	padding: 2px 6px;
+	background: var(--background-primary);
+	border: 1px solid var(--interactive-accent);
+	border-radius: 4px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--text-normal);
+	outline: none;
+	width: auto;
+	min-width: 100px;
+}
+
+/* Right section with toggle and settings button */
+.kimichu-agent-card-right {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.kimichu-agent-card-toggle {
+	display: flex;
+	align-items: center;
+}
+
+.kimichu-agent-card-toggle input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--interactive-accent);
+}
+
+/* Text button for settings */
+.kimichu-agent-settings-text-btn {
+	background: none;
+	border: none;
+	color: var(--text-accent);
+	cursor: pointer;
+	font-size: 13px;
+	padding: 4px 8px;
+	border-radius: 4px;
+	transition: all 0.15s ease;
+}
+
+.kimichu-agent-settings-text-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+/* Description below header */
+.kimichu-agent-card-desc {
+	font-size: 12px;
+	color: var(--text-muted);
+	margin-top: 6px;
+	padding-left: 36px; /* Align with name (icon width + gap) */
+}
+
+/* Agent Settings Modal */
+.kimichu-agent-settings-modal {
+	width: 500px;
+	max-width: 90vw;
+}
+
+/* ============================================================================
+   User Message Actions (Copy, Edit buttons)
+   ============================================================================ */
+
+.kimichu-message-user .kimichu-message-actions {
+	justify-content: flex-end;
+	border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.kimichu-message-user .kimichu-action-btn-icon {
+	background: rgba(255, 255, 255, 0.1);
+	border-color: rgba(255, 255, 255, 0.2);
+	color: var(--text-on-accent);
+}
+
+.kimichu-message-user .kimichu-action-btn-icon:hover {
+	background: rgba(255, 255, 255, 0.2);
+	border-color: rgba(255, 255, 255, 0.4);
+}
+
+.kimichu-message-user .kimichu-action-btn-icon.kimichu-action-btn-success {
+	color: var(--text-success);
+	border-color: var(--text-success);
+	background: rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================================================
+   Prompt Edit Mode
+   ============================================================================ */
+
+.kimichu-edit-container {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.kimichu-edit-textarea {
+	width: 100%;
+	min-height: 60px;
+	max-height: 300px;
+	padding: 10px 12px;
+	border: 2px solid var(--interactive-accent);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-text);
+	font-size: 14px;
+	line-height: 1.5;
+	resize: none;
+	overflow-y: auto;
+}
+
+.kimichu-edit-textarea:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px var(--interactive-accent-hover);
+}
+
+.kimichu-edit-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.kimichu-edit-cancel-btn {
+	padding: 6px 14px;
+	background: var(--background-modifier-border);
+	border: none;
+	border-radius: 6px;
+	color: var(--text-normal);
+	font-size: 13px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-edit-cancel-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-edit-submit-btn {
+	padding: 6px 14px;
+	background: var(--interactive-accent);
+	border: none;
+	border-radius: 6px;
+	color: var(--text-on-accent);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-edit-submit-btn:hover {
+	background: var(--interactive-accent-hover);
+}
+
+/* Integration button in settings */
+.kimichu-integration-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	background: var(--interactive-accent);
+	border: none;
+	border-radius: 6px;
+	color: var(--text-on-accent);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-integration-btn:hover {
+	background: var(--interactive-accent-hover);
+}
+
+.kimichu-integration-btn.secondary {
+	background: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.kimichu-integration-btn.secondary:hover {
+	background: var(--background-modifier-border);
+}
+
+/* ============================================================================
+   Account Limits Section
+   ============================================================================ */
+
+.kimichu-account-limits {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.kimichu-account-limits h4 {
+	margin: 0 0 12px 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kimichu-limits-data {
+	min-height: 20px;
+}
+
+.kimichu-limits-loading {
+	color: var(--text-muted);
+	font-size: 12px;
+}
+
+.kimichu-limits-error {
+	color: var(--text-error);
+	font-size: 12px;
+	padding: 8px;
+	background: var(--background-modifier-error);
+	border-radius: 6px;
+}
+
+.kimichu-limits-note {
+	color: var(--text-muted);
+	font-size: 11px;
+}
+
+.kimichu-limits-btn-container {
+	margin-top: 8px;
+}
+
+.kimichu-check-limits-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	background: var(--background-modifier-border);
+	border: none;
+	border-radius: 6px;
+	color: var(--text-normal);
+	font-size: 12px;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-check-limits-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-check-limits-btn .kimichu-btn-icon-left {
+	display: flex;
+	align-items: center;
+	width: 14px;
+	height: 14px;
+}
+
+/* Agent limits section */
+.kimichu-agent-limits {
+	margin-bottom: 16px;
+}
+
+.kimichu-agent-limits strong {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--text-normal);
+	margin-bottom: 8px;
+}
+
+.kimichu-limits-model {
+	display: block;
+	font-size: 11px;
+	color: var(--text-muted);
+	margin-bottom: 8px;
+}
+
+/* Progress bar row */
+.kimichu-progress-row {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 12px;
+}
+
+.kimichu-progress-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.kimichu-progress-label {
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.kimichu-progress-percent {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--text-normal);
+}
+
+.kimichu-progress-bar {
+	width: 100%;
+	height: 8px;
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.kimichu-progress-fill {
+	height: 100%;
+	background: var(--interactive-accent);
+	border-radius: 4px;
+	transition: width 0.3s ease;
+}
+
+.kimichu-progress-fill.kimichu-progress-warning {
+	background: var(--color-yellow);
+}
+
+.kimichu-progress-fill.kimichu-progress-danger {
+	background: var(--color-red);
+}
+
+.kimichu-progress-reset {
+	font-size: 10px;
+	color: var(--text-muted);
+}
+
+
+/* No agents screen */
+.kimichu-no-agents {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 60px 20px;
+	text-align: center;
+	min-height: 300px;
+}
+
+.kimichu-no-agents-icon {
+	width: 64px;
+	height: 64px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 20px;
+	opacity: 0.5;
+}
+
+.kimichu-no-agents-icon svg {
+	width: 48px;
+	height: 48px;
+}
+
+.kimichu-no-agents-title {
+	margin: 0 0 12px 0;
+	font-size: 20px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kimichu-no-agents-subtitle {
+	margin: 0 0 24px 0;
+	font-size: 14px;
+	color: var(--text-muted);
+	max-width: 300px;
+}
+
+.kimichu-no-agents-button {
+	padding: 10px 24px;
+	font-size: 14px;
+	border-radius: 6px;
+}
+
+/* Provider locked state */
+.kimichu-provider-locked {
+	opacity: 0.5;
+	cursor: not-allowed !important;
+}
+
+.kimichu-provider-locked:hover {
+	background: transparent !important;
+}
+
+/* Generic disabled button state (for no-agents / unavailable agent) */
+.kimichu-btn-disabled {
+	opacity: 0.4;
+	cursor: not-allowed !important;
+	pointer-events: none;
+}
+
+.kimichu-btn-disabled:hover {
+	background: transparent !important;
+}
+
+/* Danger zone in settings */
+.kimichu-danger-zone-title {
+	color: var(--color-red);
+	margin-top: 30px;
+	padding-top: 20px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Confirm delete modal */
+.kimichu-confirm-delete-modal {
+	padding: 20px;
+}
+
+.kimichu-confirm-delete-modal h2 {
+	margin: 0 0 12px 0;
+	color: var(--color-red);
+}
+
+.kimichu-confirm-delete-modal p {
+	margin: 0 0 20px 0;
+	color: var(--text-muted);
+}
+
+.kimichu-confirm-buttons {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+}
+
+.kimichu-confirm-buttons button {
+	padding: 8px 16px;
+	border-radius: 4px;
+}
+
+/* Unavailable agent banner */
+.kimichu-unavailable-agent-banner {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px;
+	margin: 12px;
+	background: var(--background-modifier-error);
+	border: 1px solid var(--color-red);
+	border-radius: 8px;
+}
+
+.kimichu-unavailable-agent-icon {
+	flex-shrink: 0;
+	color: var(--color-red);
+}
+
+.kimichu-unavailable-agent-icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+.kimichu-unavailable-agent-text {
+	flex: 1;
+}
+
+.kimichu-unavailable-agent-text strong {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--color-red);
+	font-size: 14px;
+}
+
+.kimichu-unavailable-agent-text p {
+	margin: 0;
+	font-size: 13px;
+	color: var(--text-muted);
+	line-height: 1.4;
+}
+
+/* Session agent icon */
+.kimichu-session-agent-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	opacity: 0.7;
+}
+
+.kimichu-session-agent-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.kimichu-session-item .kimichu-session-agent-icon {
+	margin-right: 6px;
+}
+
+.kimichu-session-trigger .kimichu-session-agent-icon {
+	margin-right: 6px;
+}
+
+/* ============================================================================
+   Agent Personalization Modal
+   ============================================================================ */
+
+.kimichu-personalization-modal {
+	width: 520px !important;
+	max-width: 90vw;
+}
+
+.kimichu-personalization-modal .modal-content {
+	width: 100%;
+	max-width: 520px;
+	overflow: visible;
+}
+
+.kimichu-personalization-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+.kimichu-personalization-header h2 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.kimichu-personalization-header-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: linear-gradient(135deg, var(--interactive-accent) 0%, var(--interactive-accent-hover) 100%);
+	border-radius: 10px;
+	color: var(--text-on-accent);
+}
+
+.kimichu-personalization-header-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.kimichu-personalization-desc {
+	color: var(--text-muted);
+	font-size: 13px;
+	margin: 0 0 20px 0;
+	line-height: 1.5;
+}
+
+.kimichu-personalization-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.kimichu-personalization-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.kimichu-personalization-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-normal);
+}
+
+.kimichu-personalization-label-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	color: var(--interactive-accent);
+}
+
+.kimichu-personalization-label-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.kimichu-personalization-hint {
+	margin: 0 0 8px 0;
+	font-size: 12px;
+	color: var(--text-muted);
+	padding-left: 28px;
+}
+
+.kimichu-personalization-input {
+	width: 520px;
+	max-width: 520px;
+	padding: 10px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-text);
+	font-size: 14px;
+	box-sizing: border-box;
+	transition: border-color 0.15s ease;
+}
+
+.kimichu-personalization-input:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-personalization-input::placeholder {
+	color: var(--text-faint);
+}
+
+.kimichu-personalization-textarea {
+	width: 520px;
+	max-width: 520px;
+	padding: 10px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-text);
+	font-size: 14px;
+	line-height: 1.5;
+	resize: vertical;
+	min-height: 60px;
+	box-sizing: border-box;
+	transition: border-color 0.15s ease;
+}
+
+.kimichu-personalization-textarea:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-personalization-textarea::placeholder {
+	color: var(--text-faint);
+}
+
+/* Form scrollbar */
+.kimichu-personalization-form::-webkit-scrollbar {
+	width: 6px;
+}
+
+.kimichu-personalization-form::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.kimichu-personalization-form::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 3px;
+}
+
+/* Modal buttons spacer for clear button on left */
+.kimichu-modal-buttons-spacer {
+	flex: 1;
+}
+
+.kimichu-personalization-modal .kimichu-modal-buttons {
+	width: 520px;
+	max-width: 520px;
+}
+
+.kimichu-personalization-clear-btn {
+	color: var(--text-muted);
+	background: transparent;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.kimichu-personalization-clear-btn:hover {
+	color: var(--text-error);
+	border-color: var(--text-error);
+	background: var(--background-modifier-error);
+}
+
+/* ============================================================================
+   Edit Skill Modal
+   ============================================================================ */
+
+.kimichu-edit-skill-modal {
+	width: 520px;
+	max-width: 90vw;
+	max-height: 80vh;
+	overflow-y: auto;
+}
+
+.kimichu-edit-skill-modal h2 {
+	margin: 0 0 16px 0;
+	font-size: 18px;
+	font-weight: 600;
+	max-width: 520px;
+}
+
+.kimichu-edit-skill-modal h3 {
+	margin: 20px 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-muted);
+	max-width: 520px;
+}
+
+/* Fix Setting item layout in edit modal */
+.kimichu-edit-skill-modal .setting-item {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	padding: 12px 0;
+	border-top: none;
+	width: 520px;
+	max-width: 520px;
+}
+
+.kimichu-edit-skill-modal .setting-item-info {
+	flex: none;
+	width: 520px;
+	max-width: 520px;
+}
+
+.kimichu-edit-skill-modal .setting-item-control {
+	flex: none;
+	width: 520px;
+	max-width: 520px;
+}
+
+.kimichu-edit-skill-modal .setting-item-control input[type="text"] {
+	width: 520px;
+	max-width: 520px;
+	box-sizing: border-box;
+}
+
+.kimichu-skill-instructions-group {
+	margin-top: 16px;
+	width: 520px;
+	max-width: 520px;
+}
+
+.kimichu-skill-label {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-normal);
+	margin-bottom: 4px;
+}
+
+.kimichu-skill-hint {
+	margin: 0 0 8px 0;
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.kimichu-skill-textarea {
+	width: 520px;
+	max-width: 520px;
+	min-height: 200px;
+	padding: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-family: var(--font-monospace);
+	font-size: 13px;
+	line-height: 1.5;
+	resize: vertical;
+	box-sizing: border-box;
+	transition: border-color 0.15s ease;
+}
+
+.kimichu-skill-textarea:focus {
+	outline: none;
+	border-color: var(--interactive-accent);
+}
+
+/* Resource sections */
+.kimichu-resource-section {
+	margin-bottom: 16px;
+	padding: 12px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	width: 520px;
+	max-width: 520px;
+	box-sizing: border-box;
+}
+
+.kimichu-resource-header {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.kimichu-resource-header strong {
+	font-size: 13px;
+	color: var(--text-normal);
+}
+
+.kimichu-resource-desc {
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.kimichu-resource-empty {
+	margin: 8px 0;
+	font-size: 12px;
+	color: var(--text-faint);
+	font-style: italic;
+}
+
+.kimichu-resource-list {
+	margin: 8px 0;
+	padding-left: 20px;
+	font-size: 12px;
+	color: var(--text-muted);
+}
+
+.kimichu-resource-list li {
+	margin-bottom: 4px;
+}
+
+.kimichu-resource-buttons {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.kimichu-open-folder-btn,
+.kimichu-add-files-btn {
+	padding: 4px 10px;
+	font-size: 12px;
+	background: var(--background-modifier-border);
+	border: none;
+	border-radius: 4px;
+	color: var(--text-normal);
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.kimichu-open-folder-btn:hover,
+.kimichu-add-files-btn:hover {
+	background: var(--background-modifier-border-hover);
+}
+
+.kimichu-add-files-btn {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.kimichu-add-files-btn:hover {
+	background: var(--interactive-accent-hover);
+}
+
+/* Modal buttons in edit skill modal */
+.kimichu-edit-skill-modal .kimichu-modal-buttons {
+	display: flex;
+	align-items: center;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+	width: 520px;
+	max-width: 520px;
+}
+
+/* Delete skill button */
+.kimichu-delete-skill-btn {
+	color: var(--text-error);
+	background: transparent;
+	border: none;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 13px;
+	transition: all 0.15s ease;
+}
+
+.kimichu-delete-skill-btn:hover {
+	background: var(--background-modifier-error);
+}
+
+/* Validation modal */
+.kimichu-validate-skill-modal {
+	width: 500px;
+	max-width: 90vw;
+}
+
+.kimichu-validation-success {
+	padding: 12px 16px;
+	background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+	border-radius: 8px;
+	color: white;
+	font-weight: 500;
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.kimichu-validation-errors {
+	margin-top: 12px;
+}
+
+.kimichu-validation-errors h3 {
+	color: var(--text-error);
+	font-size: 14px;
+	margin: 0 0 8px 0;
+}
+
+.kimichu-validation-errors ul {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.kimichu-validation-errors li {
+	margin-bottom: 6px;
+	color: var(--text-normal);
+}
+
+.kimichu-validation-warnings {
+	margin-top: 16px;
+}
+
+.kimichu-validation-warnings h3 {
+	color: var(--text-warning);
+	font-size: 14px;
+	margin: 0 0 8px 0;
+}
+
+.kimichu-validation-warnings ul {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.kimichu-validation-warnings li {
+	margin-bottom: 6px;
+	color: var(--text-normal);
+}
+
+/* ============================================================================
+   Node.js Installation Block
+   ============================================================================ */
+
+.kimichu-node-install-block {
+	margin-top: 20px;
+	padding: 16px;
+	background: var(--background-secondary);
+	border: 1px solid var(--color-yellow);
+	border-radius: 8px;
+	animation: kimichu-fade-in 0.3s ease;
+}
+
+/* CLI status integration button spacing */
+.kimichu-cli-status-content button.mod-cta {
+	margin-top: 16px;
+}
+
+.kimichu-node-install-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.kimichu-node-install-icon {
+	display: flex;
+	color: var(--color-yellow);
+}
+
+.kimichu-node-install-title {
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--text-normal);
+}
+
+.kimichu-node-install-buttons {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+	flex-wrap: wrap;
+}
+
+.kimichu-os-btn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	color: var(--text-normal);
+	font-size: 13px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.kimichu-os-btn:hover {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-os-btn-icon {
+	display: flex;
+	align-items: center;
+}
+
+/* Node Install Modal */
+.kimichu-node-install-modal {
+	width: 520px;
+	max-width: 90vw;
+}
+
+.kimichu-node-install-modal .modal-content {
+	max-width: 520px;
+}
+
+.kimichu-node-install-modal h2 {
+	margin: 0 0 20px 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kimichu-node-install-modal p.kimichu-settings-note {
+	margin: 8px 0 12px 0;
+}
+
+.kimichu-install-option {
+	margin: 16px 0;
+	padding: 16px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	border: 1px solid transparent;
+}
+
+.kimichu-install-option-recommended {
+	border-color: var(--interactive-accent);
+	background: var(--background-primary);
+}
+
+.kimichu-install-option h4 {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kimichu-install-step {
+	margin: 12px 0;
+}
+
+.kimichu-install-step-header {
+	margin-bottom: 8px;
+}
+
+.kimichu-install-step-header span,
+.kimichu-install-step span {
+	display: block;
+	font-size: 13px;
+	color: var(--text-muted);
+	margin-bottom: 6px;
+}
+
+.kimichu-install-step code {
+	display: block;
+}
+
+/* Command container with run button */
+.kimichu-install-command-container {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.kimichu-install-command-container code {
+	flex: 1;
+	margin: 0;
+}
+
+/* Run command button (purple square with arrow) */
+.kimichu-run-command-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background: var(--interactive-accent);
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	flex-shrink: 0;
+}
+
+.kimichu-run-command-btn:hover {
+	background: var(--interactive-accent-hover);
+	transform: translateX(2px);
+}
+
+.kimichu-run-command-btn svg {
+	width: 16px;
+	height: 16px;
+	color: var(--text-on-accent);
+}
+
+.kimichu-quick-install {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.kimichu-install-option a {
+	color: var(--text-accent);
+	text-decoration: none;
+}
+
+.kimichu-install-option a:hover {
+	text-decoration: underline;
+}
+
+/* ============================================================================
+   Word-by-word fade-in animation for streaming text
+   ============================================================================ */
+
+.kimichu-word-fade {
+	animation: kimichu-word-appear 0.25s ease forwards;
+}
+
+@keyframes kimichu-word-appear {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* ============================================================================
+   Accessibility: Reduced motion support
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+	.kimichu-word-fade,
+	.kimichu-thinking-text,
+	.kimichu-tool-step-item,
+	.kimichu-reasoning-group,
+	.kimichu-thinking-block,
+	.kimichu-thinking-icon,
+	.kimichu-node-install-block {
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	.kimichu-tool-step-item:hover {
+		transform: none;
+	}
+}
+
+
+/* ==============================================
+   SETTINGS RESTRUCTURE - New components
+   ============================================== */
+
+/* Settings section block */
+.kimichu-settings-section {
+	padding: 16px;
+	margin-bottom: 16px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+}
+
+.kimichu-settings-section h3 {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+/* Settings items in section */
+.kimichu-settings-section .setting-item {
+	border: none !important;
+	border-top: none !important;
+	border-bottom: none !important;
+	padding: 8px 0;
+	background: transparent !important;
+}
+
+.kimichu-settings-section .setting-item:first-of-type {
+	padding-top: 0;
+}
+
+/* Commands/Skills summary */
+.kimichu-commands-skills-summary {
+	font-size: 13px;
+	color: var(--text-muted);
+	margin-bottom: 8px;
+}
+
+/* Collapsible sections */
+.kimichu-collapsible-section {
+	margin-bottom: 8px;
+}
+
+.kimichu-collapsible-section.expanded .kimichu-collapsible-header {
+	border-radius: 8px 8px 0 0;
+}
+
+.kimichu-collapsible-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	background: var(--background-secondary);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background 0.15s ease, border-radius 0.15s ease;
+}
+
+.kimichu-collapsible-header:hover {
+	background: var(--background-modifier-hover);
+}
+
+.kimichu-collapsible-chevron {
+	display: flex;
+	width: 16px;
+	height: 16px;
+	color: var(--text-muted);
+}
+
+.kimichu-collapsible-title {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-normal);
+}
+
+.kimichu-collapsible-content {
+	padding: 16px;
+	background: var(--background-secondary);
+	border-radius: 0 0 8px 8px;
+}
+
+.kimichu-collapsible-content .setting-item {
+	border: none !important;
+	border-top: none !important;
+	border-bottom: none !important;
+	background: transparent !important;
+}
+
+/* CLI status badge - simple checkmark */
+.kimichu-cli-badge {
+	margin-left: auto;
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+}
+
+.kimichu-cli-badge.success {
+	color: var(--text-success);
+}
+
+.kimichu-cli-badge.error {
+	color: var(--text-error);
+}
+
+/* CLI status row with refresh button */
+.kimichu-cli-status-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.kimichu-cli-status-row p {
+	margin: 0;
+	flex: 1;
+}
+
+.kimichu-refresh-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	background: var(--background-modifier-border);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	flex-shrink: 0;
+}
+
+.kimichu-refresh-btn:hover {
+	background: var(--background-modifier-hover);
+	border-color: var(--interactive-accent);
+}
+
+.kimichu-refresh-btn svg {
+	width: 16px;
+	height: 16px;
+	color: var(--text-muted);
+}
+
+.kimichu-refresh-btn:hover svg {
+	color: var(--interactive-accent);
+}
+
+/* Management modals - strict 520px width */
+.kimichu-commands-modal,
+.kimichu-skills-modal {
+	width: 520px !important;
+	max-width: 90vw;
+	max-height: 80vh;
+	overflow-y: auto;
+}
+
+.kimichu-commands-modal h4,
+.kimichu-skills-modal h4 {
+	margin: 20px 0 12px 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.kimichu-commands-modal h4:first-of-type,
+.kimichu-skills-modal h4:first-of-type {
+	margin-top: 8px;
+}
+
+/* Modal close button container */
+.kimichu-modal-buttons {
+	display: flex;
+	justify-content: flex-end;
+	padding-top: 16px;
+	margin-top: 16px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ============================================================================
+   Debug Mode Easter Egg
+   ============================================================================ */
+
+/* Clickable version in CLI status (Easter egg) */
+.kimichu-debug-trigger {
+	cursor: pointer;
+	color: var(--text-normal);
+	transition: text-decoration 0.2s ease;
+	position: relative;
+	display: inline-block;
+}
+
+.kimichu-debug-trigger:hover {
+	text-decoration: underline;
+}
+
+/* Debug mode confirmation modal */
+.kimichu-debug-confirm-modal {
+	width: 480px;
+	max-width: 90vw;
+}
+
+.kimichu-debug-modal-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.kimichu-debug-modal-icon {
+	display: flex;
+	width: 32px;
+	height: 32px;
+	color: var(--color-yellow);
+}
+
+.kimichu-debug-modal-header h2 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kimichu-debug-modal-desc {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--text-normal);
+}
+
+.kimichu-debug-modal-note {
+	margin: 0 0 20px 0;
+	padding: 12px;
+	background: var(--background-secondary);
+	border-left: 3px solid var(--color-yellow);
+	border-radius: 4px;
+	font-size: 13px;
+	color: var(--text-muted);
+}
+
+/* Debug modal buttons */
+.kimichu-debug-buttons {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+}
+
+.kimichu-debug-cancel-btn {
+	flex: 1;
+	padding: 10px 16px;
+	background: var(--background-modifier-error);
+	border: 1px solid var(--text-error);
+	border-radius: 6px;
+	color: var(--text-error);
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.kimichu-debug-cancel-btn:hover {
+	background: var(--text-error);
+	color: var(--text-on-accent);
+	transform: scale(1.02);
+}
+
+/* ============================================================================
+   Display utility classes (for linter compliance)
+   ============================================================================ */
+
+.kimichu-hidden {
+	display: none !important;
+}
+
+.kimichu-visible-block {
+	display: block !important;
+}
+
+.kimichu-visible-flex {
+	display: flex !important;
+}
+
+.kimichu-visible-inline {
+	display: inline !important;
+}
